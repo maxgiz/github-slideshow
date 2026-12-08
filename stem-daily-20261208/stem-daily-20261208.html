@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM 科学前沿日报 · 2026-12-08</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c3aed'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --accent:#7c3aed;
+    --accent-dark:#6d28d9;
+    --accent-soft:#ede9fe;
+    --accent-ink:#5b21b6;
+    --domestic:#059669;
+    --intl:#0284c7;
+    --ink:#0f172a;
+    --muted:#475569;
+    --faint:#94a3b8;
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --border:#e6e8f0;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---- Header ---- */
+  header.hero{
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);
+    color:#fff;padding:48px 0 40px;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.18),transparent 45%),
+               radial-gradient(circle at 10% 90%,rgba(255,255,255,.10),transparent 40%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:1}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+  h1.title{font-size:clamp(28px,4.6vw,44px);margin:18px 0 8px;letter-spacing:.01em;font-weight:800}
+  .subtitle{font-size:16px;opacity:.92;max-width:720px;margin:0 0 22px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;opacity:.95}
+  .meta-row span b{font-weight:700}
+  .theme-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.2);
+    padding:4px 12px;border-radius:999px;font-size:13px}
+  .theme-chip i{width:12px;height:12px;border-radius:3px;background:#fff;display:inline-block}
+
+  /* ---- Quick nav ---- */
+  nav.quick{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  nav.quick .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+  nav.quick .wrap::-webkit-scrollbar{display:none}
+  nav.quick a{flex:0 0 auto;padding:6px 12px;border-radius:8px;font-size:13px;color:var(--muted);
+    white-space:nowrap;transition:.15s}
+  nav.quick a:hover{background:var(--accent-soft);color:var(--accent-ink)}
+
+  /* ---- Sections ---- */
+  section.block{padding:34px 0 6px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .sec-badge{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    font-weight:800;font-size:18px;box-shadow:0 6px 16px rgba(124,58,237,.35)}
+  .sec-head h2{margin:0;font-size:clamp(20px,3vw,26px);font-weight:800}
+  .sec-head .sec-en{display:block;font-size:12px;color:var(--faint);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+
+  /* ---- Hero / headline cards ---- */
+  .hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .hero-card.lead{background:linear-gradient(135deg,#fff,var(--accent-soft));border:1px solid var(--border)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(15,23,42,.05),0 18px 40px rgba(15,23,42,.10);border-color:#d9d4ef}
+  .card h3{margin:8px 0 8px;font-size:17px;line-height:1.4;font-weight:700}
+  .hero-card.lead h3{font-size:20px;color:var(--accent-ink)}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .card .summary{color:#334155}
+
+  /* ---- Tag ---- */
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.03em}
+  .tag-国内{background:#d1fae5;color:var(--domestic)}
+  .tag-国际{background:#e0f2fe;color:var(--intl)}
+
+  /* ---- Chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .chip{font-size:12px;color:var(--muted);background:#f1f5f9;border:1px solid var(--border);
+    padding:4px 10px;border-radius:7px;white-space:nowrap}
+  .chip b{color:var(--ink);font-weight:600}
+
+  .item-link{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;
+    color:var(--accent-ink);transition:gap .15s}
+  .item-link:hover{gap:9px}
+
+  /* ---- Standard grid ---- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+
+  /* ---- Footer ---- */
+  footer{background:#0f172a;color:#cbd5e1;margin-top:48px;padding:40px 0 30px}
+  footer h2{color:#fff;font-size:18px;margin:0 0 6px}
+  footer .foot-sub{color:var(--faint);font-size:13px;margin-bottom:22px}
+  .link-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px}
+  .link-groups h4{color:#fff;font-size:13.5px;margin:0 0 10px;letter-spacing:.04em;
+    padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .link-groups ul{list-style:none;margin:0;padding:0}
+  .link-groups li{margin:0}
+  .link-groups a{display:block;font-size:12.5px;color:#94a3b8;padding:4px 0;line-height:1.45;
+    border-bottom:1px dashed rgba(255,255,255,.07);transition:.15s;word-break:break-word}
+  .link-groups a:hover{color:#fff;background:rgba(255,255,255,.04);padding-left:6px}
+  .link-groups a .src{color:#cbd5e1;font-weight:600}
+  .foot-note{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    font-size:12px;color:var(--faint);line-height:1.7}
+  .foot-note code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:4px;color:#e2e8f0;font-size:11.5px}
+
+  /* ---- Back to top ---- */
+  #toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:none;
+    background:var(--accent);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 6px 18px rgba(124,58,237,.4);
+    opacity:0;pointer-events:none;transition:.2s;z-index:60}
+  #toTop.show{opacity:1;pointer-events:auto}
+
+  /* ---- Responsive ---- */
+  @media(max-width:820px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid,.grid-3{grid-template-columns:1fr}
+    .link-groups{grid-template-columns:1fr}
+    header.hero{padding:34px 0 28px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="kicker"><span class="dot"></span>STEM FRONTIER DAILY · 科学前沿日报</span>
+    <h1 class="title">STEM 科学前沿日报</h1>
+    <p class="subtitle">汇聚全球最新科研论文、科技进展、学术杂志与社评政策动态，国内与国际并重，每日一期。</p>
+    <div class="meta-row">
+      <span>📅 <b>2026 年 12 月 08 日</b> 星期二</span>
+      <span>📰 本期 <b>第 001 期</b></span>
+      <span>📊 共收录 <b>30</b> 条动态 · <b>9</b> 个板块</span>
+      <span class="theme-chip"><i></i> 今日配色：量子紫 Quantum Purple</span>
+    </div>
+  </div>
+</header>
+
+<nav class="quick">
+  <div class="wrap">
+    <a href="#s00">00 头条速览</a>
+    <a href="#s01">01 物理与量子</a>
+    <a href="#s02">02 人工智能</a>
+    <a href="#s03">03 生命科学与医学</a>
+    <a href="#s04">04 能源与材料</a>
+    <a href="#s05">05 空间与天文</a>
+    <a href="#s06">06 气候与环境</a>
+    <a href="#s07">07 顶刊论文精选</a>
+    <a href="#s08">08 社评与政策</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 00 头条速览 ============ -->
+<section class="block" id="s00">
+  <div class="sec-head">
+    <div class="sec-badge">00</div>
+    <div>
+      <h2>头条速览</h2>
+      <span class="sec-en">Headline Snapshot</span>
+    </div>
+  </div>
+  <div class="hero-grid">
+    <article class="card hero-card lead">
+      <span class="tag tag-国内">国内</span>
+      <h3>我国学者在超导体系首次成套演示表面码逻辑运算，量子纠错达关键里程碑</h3>
+      <p class="summary">基于 107 比特超导处理器"祖冲之 3.2 号"，在码距为 3 的表面码逻辑比特上构建可复用的容错逻辑操作原语，编译出逻辑 CNOT、Hadamard、相位门构成的完整逻辑克利福德生成门集，标志超导量子纠错从"受保护的逻辑存储"迈向"主动的容错逻辑运算"。</p>
+      <div class="chips">
+        <span class="chip">🏛 <b>中国科学技术大学</b> / 合肥国家实验室 · 清华大学</span>
+        <span class="chip">📰 <b>Science</b></span>
+        <span class="chip">📅 2026-12-04</span>
+      </div>
+      <a class="item-link" href="https://www.science.org/doi/10.1126/science.aek2102" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <article class="card">
+        <span class="tag tag-国际">国际</span>
+        <h3>NASA 发布罗曼空间望远镜首批图像</h3>
+        <p class="summary">南希·格蕾丝·罗曼望远镜（2026 年 8 月发射）首批 7 张图像展示高分辨率快速巡天能力，并验证未来用于直接成像系外行星的多项新技术。</p>
+        <div class="chips"><span class="chip">🏛 <b>NASA</b></span><span class="chip">📰 <b>NASA News Release 26-101</b></span><span class="chip">📅 2026-12-07</span></div>
+        <a class="item-link" href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" target="_blank" rel="noopener">原文链接 →</a>
+      </article>
+      <article class="card">
+        <span class="tag tag-国内">国内</span>
+        <h3>中国科大研制钍-229 核光钟，实现固态核光钟连续闭环运行</h3>
+        <p class="summary">利用 148 nm 连续激光探测掺钍氟化钙晶体的核跃迁，在 b、c 两条谱线上实现连续 30 小时闭环运行，万秒平均频率不稳定度 1.2×10⁻¹³，核光钟准确度有望达 10⁻²¹ 量级。</p>
+        <div class="chips"><span class="chip">🏛 <b>中国科学技术大学</b></span><span class="chip">📰 <b>Physical Review Letters</b></span><span class="chip">📅 2026-12-01</span></div>
+        <a class="item-link" href="https://www.ncsti.gov.cn/kjdt/kjrd/202612/t20261202_266971.html" target="_blank" rel="noopener">原文链接 →</a>
+      </article>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>我国完成 Tbps 级星地激光通信地面无线实验验证，助力 6G</h3>
+      <p class="summary">在密云站基于全国产化设备实现小时级稳定零误码、传输效率 95% 以上，最高下行 1 Tbps，刷新国内激光通信速率纪录，为 6G 卫星网络提供太比特级方案。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院空天信息创新研究院</b></span><span class="chip">📰 <b>新华网 / 科技日报</b></span><span class="chip">📅 2026-12-03</span></div>
+      <a class="item-link" href="http://www.xinhuanet.com/tech/20261203/4e8757f06d3843a79be6081a583e7932/c.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>两项工艺改进使固态锂硫电池可用能量提升约 25%</h3>
+      <p class="summary">将硫真空储存 48 小时去除阻碍电子传输的薄表层、并对正极高速研磨改善锂离子迁移，使约 90% 的硫参与充放电，为更轻更廉价、续航更长的电动车电池铺路。</p>
+      <div class="chips"><span class="chip">🏛 <b>Stanford University / SLAC</b></span><span class="chip">📰 <b>Stanford Report</b></span><span class="chip">📅 2026-12-01</span></div>
+      <a class="item-link" href="https://news.stanford.edu/stories/2026/12/cheaper-lighter-ev-batteries" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 01 物理与量子 ============ -->
+<section class="block" id="s01">
+  <div class="sec-head">
+    <div class="sec-badge">01</div>
+    <div><h2>物理与量子</h2><span class="sec-en">Physics &amp; Quantum</span></div>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>物理学家将迄今最大物体"压入"量子态</h3>
+      <p class="summary">利用"条件压缩"技术将一根约 70 微米长的悬臂梁（比此前纳米尺度对象大 1000 倍）的经典振动压低至接近纯量子态，为在量子尺度检验引力效应铺路。</p>
+      <div class="chips"><span class="chip">🏛 <b>MIT</b> · 亚利桑那大学 · 路易斯安那州立大学</span><span class="chip">📰 <b>Nature Physics</b></span><span class="chip">📅 2026-12-07</span></div>
+      <a class="item-link" href="https://news.mit.edu/2026/physicists-squeeze-largest-object-yet-quantum-state-1207" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>港大物理学家揭示隐藏量子物质的磁性指纹</h3>
+      <p class="summary">通过大规模量子蒙特卡洛模拟，预言外磁场可在量子自旋液体中诱导出"手征通量相"，并给出自旋子朗道能级与类光子 emergent 模等可实验探测的磁性特征信号。</p>
+      <div class="chips"><span class="chip">🏛 <b>香港大学</b> 物理系</span><span class="chip">📰 <b>Physical Review X</b></span><span class="chip">📅 2026-12-06</span></div>
+      <a class="item-link" href="https://lead.hku.hk/en/article/2026/12/hku-physicists-reveal-magnetic-fingerprints-of-hidden-quantum-matter-new-findings-open-avenues-for-probing-an-elusive-quantum-state/" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>世界首个量子随机存取存储器（QRAM）物理原型在杭州问世</h3>
+      <p class="summary">在超导量子芯片"天目二号"上实现世界首个 QRAM 物理原型，成功演示 4 位和 8 位数据访问（准确率 80.9% 与 60.4%），相当于为量子计算机配备高速内存。</p>
+      <div class="chips"><span class="chip">🏛 <b>浙江大学</b></span><span class="chip">📰 <b>Nature Physics</b></span><span class="chip">📅 2026-12-03</span></div>
+      <a class="item-link" href="https://www.prnewswire.com/news-releases/hangzhou-investment-promotion-bureau-worlds-first-physical-implementation-of-qram-marks-quantum-computing-breakthrough-in-hangzhou-302957428.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>室温"鬼魅作用"有望催生更高效量子传感器</h3>
+      <p class="summary">在六方氮化硼中于室温下实现单个电子自旋与单个碳-13 核自旋之间的量子纠缠，向高效室温量子传感器迈出关键一步。</p>
+      <div class="chips"><span class="chip">🏛 <b>普渡大学</b></span><span class="chip">📰 <b>Nature Materials</b></span><span class="chip">📅 2026-12-04</span></div>
+      <a class="item-link" href="https://www.physics.purdue.edu/news/2026/room-temperature-spooky-action-may-lead-to-more-efficient-quantum-sensors.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 02 人工智能 ============ -->
+<section class="block" id="s02">
+  <div class="sec-head">
+    <div class="sec-badge">02</div>
+    <div><h2>人工智能</h2><span class="sec-en">Artificial Intelligence</span></div>
+  </div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>新模型助力 AI 与人类高效协作</h3>
+      <p class="summary">建立刻画人类行为偏差与 AI 模型机制如何共同决定协作结果的框架，可预测 AI 辅助何时提升或损害人类决策，并提出校准信任的人机界面干预方案。</p>
+      <div class="chips"><span class="chip">🏛 <b>MIT</b></span><span class="chip">📰 <b>MIT News</b></span><span class="chip">📅 2026-11-30</span></div>
+      <a class="item-link" href="https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>CellGemma：预测细胞反应以加速癌症研究</h3>
+      <p class="summary">谷歌 DeepMind 发布开放基础模型 CellGemma 预测细胞对药物与基因扰动的反应；筛出的候选药物可使耐药肿瘤细胞对 CAR T 免疫疗法重新敏感并被清除。</p>
+      <div class="chips"><span class="chip">🏛 <b>Google DeepMind</b></span><span class="chip">📰 <b>DeepMind Blog</b></span><span class="chip">📅 2026-12-01</span></div>
+      <a class="item-link" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>国产大模型与自主算力基座加速适配，迈向"全栈咬合"</h3>
+      <p class="summary">MiniMax M4、星辰 Xing4.1 等披露在昇腾、平头哥真武等自主算力上的部署优化；Xing4.1 用 8192 张昇腾 910C 训练，M4 在昇腾 950DT 上吞吐达竞品方案 3 倍。</p>
+      <div class="chips"><span class="chip">🏛 <b>MiniMax / 华为昇腾</b> 等</span><span class="chip">📰 <b>经济参考报</b></span><span class="chip">📅 2026-12-08</span></div>
+      <a class="item-link" href="http://www.xinhuanet.com/tech/20261208/3b599cc566194b33bae39a27bcfba203/c.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 03 生命科学与医学 ============ -->
+<section class="block" id="s03">
+  <div class="sec-head">
+    <div class="sec-badge">03</div>
+    <div><h2>生命科学与医学</h2><span class="sec-en">Life Science &amp; Medicine</span></div>
+  </div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>癌细胞选择性基因回路：利用内源性核糖体移码</h3>
+      <p class="summary">发现特定密码子组合在癌细胞中诱导高效 −1 移码，构建 FAST 回路使癌细胞表达 GSDMD-N 触发焦亡自毁，在结直肠癌与胰腺癌小鼠模型中显著抑瘤并协同免疫治疗。</p>
+      <div class="chips"><span class="chip">🏛 <b>浙江大学医学院</b> / 良渚实验室</span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-11-04</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41586-026-11200-4" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>基于血液 RNA 的卵巢癌早诊生物标志物</h3>
+      <p class="summary">在 506 人队列中验证血清外泌体长非编码 RNA 标志物 Tu-stroma，对早期高级别浆液性卵巢癌判别力 AUC≈0.99，显著优于传统标志物 CA125。</p>
+      <div class="chips"><span class="chip">🏛 <b>Hoag / 德国 DZL</b> 等</span><span class="chip">📰 <b>Nature Medicine</b></span><span class="chip">📅 2026-11-10</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41591-026-04732-9" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>内溶酶体损伤促进腔内蛋白凝聚，限制胞质渗漏</h3>
+      <p class="summary">发现内溶酶体受损时腔内蛋白迅速组装成致密凝聚体，将反义寡核苷酸等核酸药物困在其中，揭示阻碍核酸药物胞质/核内释放的一道"隐藏屏障"。</p>
+      <div class="chips"><span class="chip">🏛 <b>香港大学</b> 化学系</span><span class="chip">📰 <b>Nature Cell Biology</b></span><span class="chip">📅 2026-11-26</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41556-026-02119-z" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 04 能源与材料 ============ -->
+<section class="block" id="s04">
+  <div class="sec-head">
+    <div class="sec-badge">04</div>
+    <div><h2>能源与材料</h2><span class="sec-en">Energy &amp; Materials</span></div>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>磁学突破有望大幅降低 AI 芯片能耗</h3>
+      <p class="summary">通过三层结构生长超薄铁酸铋（BiFeO₃）多铁薄膜，消除长期存在的"死层"效应，在近原子厚度下仍保持并增强其电与磁性能。</p>
+      <div class="chips"><span class="chip">🏛 <b>布朗大学</b></span><span class="chip">📰 <b>Nature Materials</b></span><span class="chip">📅 2026-11-12</span></div>
+      <a class="item-link" href="https://www.sciencedaily.com/releases/2026/11/261111005853.htm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>新型 MOF 材料解决碳捕集的一大难题</h3>
+      <p class="summary">研发金属有机框架材料 BVR-X，能将工业烟气中的水分由干扰变为助力，在高湿条件下仍高效捕集 CO₂ 并可反复再生。</p>
+      <div class="chips"><span class="chip">🏛 <b>俄勒冈州立大学</b></span><span class="chip">📰 <b>Angewandte Chemie</b></span><span class="chip">📅 2026-11-17</span></div>
+      <a class="item-link" href="https://www.sciencedaily.com/releases/2026/11/261116023405.htm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>加工窗口扩展实现可规模化空气制备钙钛矿光伏均匀结晶</h3>
+      <p class="summary">采用 FASCN/RbSCN 协同添加剂，将空气狭缝涂布钙钛矿薄膜均匀结晶窗口延长至 100 秒以上，小面积电池效率 26.16%、54.80 cm² 大组件效率 22.70%。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院大连化物所</b></span><span class="chip">📰 <b>Advanced Materials</b></span><span class="chip">📅 2026-11-04</span></div>
+      <a class="item-link" href="https://english.cas.ac.cn/newsroom/research-news/202611/t20261104_1213184.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>全钙钛矿叠层太阳能电池认证稳态效率达 30.8%</h3>
+      <p class="summary">提出"原位氧化还原转化"策略解决窄带隙锡铅子电池界面老化，窄带隙子电池认证稳态效率 25.2%（同类单结最高纪录），组装叠层电池后达 30.8%。</p>
+      <div class="chips"><span class="chip">🏛 <b>海南大学</b> 空天智能学院</span><span class="chip">📰 <b>Nature</b> / 人民日报</span><span class="chip">📅 2026-12-05</span></div>
+      <a class="item-link" href="http://paper.people.com.cn/rmrb/pc/content/202612/05/content_30194785.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 05 空间与天文 ============ -->
+<section class="block" id="s05">
+  <div class="sec-head">
+    <div class="sec-badge">05</div>
+    <div><h2>空间与天文</h2><span class="sec-en">Space &amp; Astronomy</span></div>
+  </div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>Hera 揭示 DART 撞击后小行星 Dimorphos 首批图像</h3>
+      <p class="summary">传回 Dimorphos 首批特写，显示 2022 年 DART 撞击将其朝向 Didymos 的一面压平成约体育场大小的撞击坑，并发现数百块绕系统运动的巨石。</p>
+      <div class="chips"><span class="chip">🏛 <b>ESA / Hera</b> 联盟（含 IAC）</span><span class="chip">📰 <b>IAC 新闻</b></span><span class="chip">📅 2026-11-25</span></div>
+      <a class="item-link" href="https://iac.es/en/outreach/news/esas-hera-mission-reveals-first-images-asteroid-dimorphos-after-dart-impact" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>MeerKLASS 首次在宇宙学尺度直接探测 21 厘米信号</h3>
+      <p class="summary">利用南非 MeerKAT 射电望远镜首次在宇宙学尺度直接探测中性氢 21 厘米信号（信噪比 6.2，红移 z≈0.42），上海天文台主导研发的 KATcali 校准管线提供核心支撑。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院上海天文台</b> / MeerKLASS</span><span class="chip">📰 <b>MNRAS</b></span><span class="chip">📅 2026-11-26</span></div>
+      <a class="item-link" href="https://english.shao.ac.cn/ne/highlights/202611/t20261126_1220928.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>天问二号探测器首次成功开展小行星采样</h3>
+      <p class="summary">12 月 5 日对小行星 2016HO3（国际上开展采样的最小天体）实施首次采样，自主导航姿态匹配后竖直下降触地取样，随后顺利复飞。</p>
+      <div class="chips"><span class="chip">🏛 <b>国家航天局</b> 天问二号团队</span><span class="chip">📰 <b>国家航天局官网</b></span><span class="chip">📅 2026-12-05</span></div>
+      <a class="item-link" href="https://www.cnsa.gov.cn/n6758823/n6758838/c10820602/content.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 06 气候与环境 ============ -->
+<section class="block" id="s06">
+  <div class="sec-head">
+    <div class="sec-badge">06</div>
+    <div><h2>气候与环境</h2><span class="sec-en">Climate &amp; Environment</span></div>
+  </div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>气候变暖加剧土壤群落离散性，削弱草地生态系统功能</h3>
+      <p class="summary">基于 12 年（2009–2020）长期实验发现变暖显著增加土壤细菌、真菌、原生生物和线虫群落离散性，且与生态系统多功能性下降显著相关。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院生态环境研究中心</b></span><span class="chip">📰 <b>Nature Climate Change</b></span><span class="chip">📅 2026-12-01</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41558-026-02813-8" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>土壤湿度快速波动成为陆地生态系统生产力制约因素</h3>
+      <p class="summary">识别土壤湿度快速干湿翻转，高排放情景下 2070–2099 年旱转湿/湿转旱分别增多 50%/30%，2001–2021 年每年造成约 240 TgC 初级生产力损失。</p>
+      <div class="chips"><span class="chip">🏛 <b>新加坡国立大学</b></span><span class="chip">📰 <b>Nature Climate Change</b></span><span class="chip">📅 2026-12-04</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41558-026-02819-2" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>强至极强厄尔尼诺持续增强，有望成为历史性事件</h3>
+      <p class="summary">Niño-3.4 指数达 +2.5°C，预计 10–12 月成为 1950 年以来最强事件（≥+2.5°C）概率约 60%，并很可能持续到 2027 年初。</p>
+      <div class="chips"><span class="chip">🏛 <b>NOAA / NWS</b> 气候预测中心</span><span class="chip">📰 <b>NOAA ENSO 诊断</b></span><span class="chip">📅 2026-11-12</span></div>
+      <a class="item-link" href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 07 顶刊论文精选 ============ -->
+<section class="block" id="s07">
+  <div class="sec-head">
+    <div class="sec-badge">07</div>
+    <div><h2>顶刊论文精选</h2><span class="sec-en">Top-Journal Paper Picks</span></div>
+  </div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>二维离子晶体中 Dicke 模型的量子模拟</h3>
+      <p class="summary">在二维离子晶体平台上实现 Dicke 模型的量子模拟，为超辐射相变及远离平衡多体动力学的研究提供高度可控的实验体系。</p>
+      <div class="chips"><span class="chip">🏛 <b>国际合作团队</b></span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-02</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41586-026-11346-1" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>耗散里德堡阵列中的量子捕食-猎物周期</h3>
+      <p class="summary">在可调二维里德堡原子阵列中提出量子版捕食-猎物动力学，结合平均场与大规模数值模拟，演示微秒尺度上里德堡激发的稳定捕食-猎物周期。</p>
+      <div class="chips"><span class="chip">🏛 <b>合肥国家实验室</b> 等</span><span class="chip">📰 <b>National Science Review</b></span><span class="chip">📅 2026-11-05</span></div>
+      <a class="item-link" href="https://academic.oup.com/nsr/advance-article/doi/10.1093/nsr/nwag694/9013666" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>国产原研双靶点减重新药瑞普泊肽 GEMINI-1 发表于 JAMA</h3>
+      <p class="summary">多中心随机双盲安慰剂对照 Ⅲ 期试验（中国 55 中心、567 例）显示，GLP-1/GIP 双激动剂瑞普泊肽治疗 48 周后体重降幅显著优于安慰剂。</p>
+      <div class="chips"><span class="chip">🏛 <b>复旦中山医院</b> / 恒瑞医药</span><span class="chip">📰 <b>JAMA</b></span><span class="chip">📅 2026-11-16</span></div>
+      <a class="item-link" href="http://www.sh.chinanews.com/yljk/2026-11-16/151247.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 08 社评与政策 ============ -->
+<section class="block" id="s08">
+  <div class="sec-head">
+    <div class="sec-badge">08</div>
+    <div><h2>社评与政策</h2><span class="sec-en">Opinion &amp; Policy</span></div>
+  </div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>我国出台"人工智能+自然资源"顶层设计文件</h3>
+      <p class="summary">两部门联合发布实施意见，提出到 2028 年实现示范应用、2030 年 AI 深度融入自然资源管理全链条，布局"5+8+1"创新应用体系。</p>
+      <div class="chips"><span class="chip">🏛 <b>自然资源部 · 国家发改委</b></span><span class="chip">📰 <b>科技日报</b></span><span class="chip">📅 2026-12-04</span></div>
+      <a class="item-link" href="http://www.stdaily.com/web/gdxw/2026-12/04/content_624782.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>美国 NSF 启动 AccelPhD 试点：每年约 5000 万美元资助 6 年本博贯通</h3>
+      <p class="summary">每年最多 10 个奖项、单项最高 600 万美元，建设 6 年内完成 STEM 本博通道，优先支持 AI、量子、聚变、航天、机器人、半导体等方向。</p>
+      <div class="chips"><span class="chip">🏛 <b>美国国家科学基金会</b> (NSF)</span><span class="chip">📰 <b>R&amp;D World</b></span><span class="chip">📅 2026-12-07</span></div>
+      <a class="item-link" href="https://www.rdworldonline.com/nsf-accelphd-accelerated-bachelors-phd-program/" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Footer: sources ============ -->
+<footer>
+  <div class="wrap">
+    <h2>本期来源链接（Sources）</h2>
+    <p class="foot-sub">共 30 条可点击来源，按"国际学术期刊与机构"与"国内机构与媒体"分组列出。</p>
+    <div class="link-groups">
+      <div>
+        <h4>国际学术期刊与机构</h4>
+        <ul>
+          <li><a href="https://www.science.org/doi/10.1126/science.aek2102" target="_blank" rel="noopener"><span class="src">Science ·</span> 表面码逻辑运算（中国科大）</a></li>
+          <li><a href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" target="_blank" rel="noopener"><span class="src">NASA ·</span> 罗曼望远镜首批图像</a></li>
+          <li><a href="https://news.mit.edu/2026/physicists-squeeze-largest-object-yet-quantum-state-1207" target="_blank" rel="noopener"><span class="src">MIT News ·</span> 最大物体量子态</a></li>
+          <li><a href="https://www.physics.purdue.edu/news/2026/room-temperature-spooky-action-may-lead-to-more-efficient-quantum-sensors.html" target="_blank" rel="noopener"><span class="src">Purdue ·</span> 室温量子纠缠</a></li>
+          <li><a href="https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130" target="_blank" rel="noopener"><span class="src">MIT News ·</span> AI 人机协作建模</a></li>
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener"><span class="src">DeepMind ·</span> CellGemma</a></li>
+          <li><a href="https://www.nature.com/articles/s41591-026-04732-9" target="_blank" rel="noopener"><span class="src">Nature Medicine ·</span> 卵巢癌 RNA 标志物</a></li>
+          <li><a href="https://www.sciencedaily.com/releases/2026/11/261111005853.htm" target="_blank" rel="noopener"><span class="src">Nature Materials ·</span> 多铁薄膜降能耗</a></li>
+          <li><a href="https://www.sciencedaily.com/releases/2026/11/261116023405.htm" target="_blank" rel="noopener"><span class="src">Angewandte Chemie ·</span> BVR-X 碳捕集</a></li>
+          <li><a href="https://news.stanford.edu/stories/2026/12/cheaper-lighter-ev-batteries" target="_blank" rel="noopener"><span class="src">Stanford ·</span> 固态锂硫电池</a></li>
+          <li><a href="https://iac.es/en/outreach/news/esas-hera-mission-reveals-first-images-asteroid-dimorphos-after-dart-impact" target="_blank" rel="noopener"><span class="src">ESA/IAC ·</span> Hera 小行星图像</a></li>
+          <li><a href="https://www.nature.com/articles/s41558-026-02819-2" target="_blank" rel="noopener"><span class="src">Nature Climate Change ·</span> 土壤湿度波动</a></li>
+          <li><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.html" target="_blank" rel="noopener"><span class="src">NOAA ·</span> 厄尔尼诺诊断</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-026-11346-1" target="_blank" rel="noopener"><span class="src">Nature ·</span> Dicke 模型量子模拟</a></li>
+          <li><a href="https://www.rdworldonline.com/nsf-accelphd-accelerated-bachelors-phd-program/" target="_blank" rel="noopener"><span class="src">NSF/R&amp;D World ·</span> AccelPhD 试点</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>国内机构与媒体</h4>
+        <ul>
+          <li><a href="https://www.ncsti.gov.cn/kjdt/kjrd/202612/t20261202_266971.html" target="_blank" rel="noopener"><span class="src">PRL ·</span> 钍-229 核光钟（中国科大）</a></li>
+          <li><a href="http://www.xinhuanet.com/tech/20261203/4e8757f06d3843a79be6081a583e7932/c.html" target="_blank" rel="noopener"><span class="src">新华网 ·</span> Tbps 激光通信</a></li>
+          <li><a href="https://lead.hku.hk/en/article/2026/12/hku-physicists-reveal-magnetic-fingerprints-of-hidden-quantum-matter-new-findings-open-avenues-for-probing-an-elusive-quantum-state/" target="_blank" rel="noopener"><span class="src">PRX ·</span> 港大量子自旋液体</a></li>
+          <li><a href="https://www.prnewswire.com/news-releases/hangzhou-investment-promotion-bureau-worlds-first-physical-implementation-of-qram-marks-quantum-computing-breakthrough-in-hangzhou-302957428.html" target="_blank" rel="noopener"><span class="src">Nature Physics ·</span> 浙大 QRAM</a></li>
+          <li><a href="http://www.xinhuanet.com/tech/20261208/3b599cc566194b33bae39a27bcfba203/c.html" target="_blank" rel="noopener"><span class="src">经济参考报 ·</span> 国产大模型算力适配</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-026-11200-4" target="_blank" rel="noopener"><span class="src">Nature ·</span> 浙大 FAST 基因回路</a></li>
+          <li><a href="https://www.nature.com/articles/s41556-026-02119-z" target="_blank" rel="noopener"><span class="src">Nature Cell Biology ·</span> 港大内溶酶体凝聚</a></li>
+          <li><a href="https://english.cas.ac.cn/newsroom/research-news/202611/t20261104_1213184.shtml" target="_blank" rel="noopener"><span class="src">Advanced Materials ·</span> 大连化物所钙钛矿</a></li>
+          <li><a href="http://paper.people.com.cn/rmrb/pc/content/202612/05/content_30194785.html" target="_blank" rel="noopener"><span class="src">Nature/人民日报 ·</span> 全钙钛矿叠层 30.8%</a></li>
+          <li><a href="https://english.shao.ac.cn/ne/highlights/202611/t20261126_1220928.html" target="_blank" rel="noopener"><span class="src">MNRAS ·</span> MeerKLASS 21cm 信号</a></li>
+          <li><a href="https://www.cnsa.gov.cn/n6758823/n6758838/c10820602/content.html" target="_blank" rel="noopener"><span class="src">国家航天局 ·</span> 天问二号采样</a></li>
+          <li><a href="https://www.nature.com/articles/s41558-026-02813-8" target="_blank" rel="noopener"><span class="src">Nature Climate Change ·</span> 变暖与土壤离散性</a></li>
+          <li><a href="https://academic.oup.com/nsr/advance-article/doi/10.1093/nsr/nwag694/9013666" target="_blank" rel="noopener"><span class="src">NSR ·</span> 量子捕食-猎物周期</a></li>
+          <li><a href="http://www.sh.chinanews.com/yljk/2026-11-16/151247.shtml" target="_blank" rel="noopener"><span class="src">JAMA ·</span> 瑞普泊肽 GEMINI-1</a></li>
+          <li><a href="http://www.stdaily.com/web/gdxw/2026-12/04/content_624782.html" target="_blank" rel="noopener"><span class="src">科技日报 ·</span> AI+自然资源意见</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">
+      本报告由 <code>daily-stem-report</code> 技能自动编排生成，所有条目均经来源页抓取核验标题与发布日期，链接指向原始出处。
+      内容仅供科研信息参考，不构成任何投资或医疗建议。如发现链接失效或信息有误，欢迎反馈更正。
+      本期配色按"周几轮换"规则生成：周二 → 量子紫（#7c3aed / #6d28d9）。
+    </p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+  // 回到顶部
+  var btn=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>400){btn.classList.add('show')}else{btn.classList.remove('show')}
+  });
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body>
+</html>
