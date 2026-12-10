@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM 科学前沿日报 · 2026-12-10</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23059669'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --accent:#059669;
+    --accent-dark:#047857;
+    --accent-soft:#d1fae5;
+    --accent-ink:#065f46;
+    --domestic:#b45309;
+    --intl:#0284c7;
+    --ink:#0f172a;
+    --muted:#475569;
+    --faint:#94a3b8;
+    --bg:#f6f8f7;
+    --card:#ffffff;
+    --border:#e2e8e5;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);
+    color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.20),transparent 45%),
+               radial-gradient(circle at 10% 90%,rgba(255,255,255,.10),transparent 40%);pointer-events:none}
+  .hero-inner{position:relative;z-index:1}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+  h1.title{font-size:clamp(28px,4.6vw,44px);margin:18px 0 8px;letter-spacing:.01em;font-weight:800}
+  .subtitle{font-size:16px;opacity:.94;max-width:720px;margin:0 0 22px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}
+  .meta-row span b{font-weight:700}
+  .theme-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;font-size:13px}
+  .theme-chip i{width:12px;height:12px;border-radius:3px;background:#fff;display:inline-block}
+
+  nav.quick{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  nav.quick .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+  nav.quick .wrap::-webkit-scrollbar{display:none}
+  nav.quick a{flex:0 0 auto;padding:6px 12px;border-radius:8px;font-size:13px;color:var(--muted);white-space:nowrap;transition:.15s}
+  nav.quick a:hover{background:var(--accent-soft);color:var(--accent-ink)}
+
+  section.block{padding:34px 0 6px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .sec-badge{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 16px rgba(5,150,105,.35)}
+  .sec-head h2{margin:0;font-size:clamp(20px,3vw,26px);font-weight:800}
+  .sec-head .sec-en{display:block;font-size:12px;color:var(--faint);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+
+  .hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(15,23,42,.05),0 18px 40px rgba(15,23,42,.10);border-color:#c7e6d8}
+  .hero-card.lead{background:linear-gradient(135deg,#fff,var(--accent-soft));border:1px solid var(--border)}
+  .card h3{margin:8px 0 8px;font-size:17px;line-height:1.4;font-weight:700}
+  .hero-card.lead h3{font-size:20px;color:var(--accent-ink)}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .card .summary{color:#334155}
+
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.03em}
+  .tag-国内{background:#fef3c7;color:var(--domestic)}
+  .tag-国际{background:#e0f2fe;color:var(--intl)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .chip{font-size:12px;color:var(--muted);background:#f2f6f4;border:1px solid var(--border);padding:4px 10px;border-radius:7px;white-space:nowrap}
+  .chip b{color:var(--ink);font-weight:600}
+
+  .item-link{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--accent-ink);transition:gap .15s}
+  .item-link:hover{gap:9px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+
+  footer{background:#0c1f18;color:#cbd8d2;margin-top:48px;padding:40px 0 30px}
+  footer h2{color:#fff;font-size:18px;margin:0 0 6px}
+  footer .foot-sub{color:#8ea89c;font-size:13px;margin-bottom:22px}
+  .link-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px}
+  .link-groups h4{color:#fff;font-size:13.5px;margin:0 0 10px;letter-spacing:.04em;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .link-groups ul{list-style:none;margin:0;padding:0}
+  .link-groups a{display:block;font-size:12.5px;color:#9fb8ac;padding:4px 0;line-height:1.45;border-bottom:1px dashed rgba(255,255,255,.07);transition:.15s;word-break:break-word}
+  .link-groups a:hover{color:#fff;background:rgba(255,255,255,.04);padding-left:6px}
+  .link-groups a .src{color:#dbeae2;font-weight:600}
+  .foot-note{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#8ea89c;line-height:1.7}
+  .foot-note code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:4px;color:#e8f2ed;font-size:11.5px}
+
+  #toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:18px;cursor:pointer;
+    box-shadow:0 6px 18px rgba(5,150,105,.4);opacity:0;pointer-events:none;transition:.2s;z-index:60}
+  #toTop.show{opacity:1;pointer-events:auto}
+
+  @media(max-width:820px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid,.grid-3{grid-template-columns:1fr}
+    .link-groups{grid-template-columns:1fr}
+    header.hero{padding:34px 0 28px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="kicker"><span class="dot"></span>STEM FRONTIER DAILY · 科学前沿日报</span>
+    <h1 class="title">STEM 科学前沿日报</h1>
+    <p class="subtitle">汇聚全球最新科研论文、科技进展、学术杂志与社评政策动态，国内与国际并重，每日一期。</p>
+    <div class="meta-row">
+      <span>📅 <b>2026 年 12 月 10 日</b> 星期四</span>
+      <span>📰 本期 <b>第 003 期</b></span>
+      <span>📊 共收录 <b>29</b> 条动态 · <b>9</b> 个板块</span>
+      <span class="theme-chip"><i></i> 今日配色：生命绿 Life Green</span>
+    </div>
+  </div>
+</header>
+
+<nav class="quick">
+  <div class="wrap">
+    <a href="#s00">00 头条速览</a>
+    <a href="#s01">01 物理与量子</a>
+    <a href="#s02">02 人工智能</a>
+    <a href="#s03">03 生命科学与医学</a>
+    <a href="#s04">04 能源与材料</a>
+    <a href="#s05">05 空间与天文</a>
+    <a href="#s06">06 气候与环境</a>
+    <a href="#s07">07 顶刊论文精选</a>
+    <a href="#s08">08 社评与政策</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 00 -->
+<section class="block" id="s00">
+  <div class="sec-head"><div class="sec-badge">00</div><div><h2>头条速览</h2><span class="sec-en">Headline Snapshot</span></div></div>
+  <div class="hero-grid">
+    <article class="card hero-card lead">
+      <span class="tag tag-国内">国内</span>
+      <h3>我国强流重离子加速器装置（HIAF）通过国家验收、正式投入运行</h3>
+      <p class="summary">全球脉冲流强最高的大型全离子加速器在广东惠州通过国家验收，可加速氢至铀全部离子；试运行期间已鉴别稀有核素铪-153、发现新核素镄-242，并首次测量丰质子稀土区 35 个短寿命核质量。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院近代物理研究所</b></span><span class="chip">📰 <b>新华社 / 中科院</b></span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="http://www.cas.cn/cm/202612/t20261209_5125994.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <article class="card">
+        <span class="tag tag-国内">国内</span>
+        <h3>高能所黄燕萍入选《自然》2026 年度十大科学人物</h3>
+        <p class="summary">因依托 BESIII 实验确认 X(2370) 主要成分为胶球入选，为本年榜单唯一中国学者，被视为近半个世纪胶球寻找的关键实验答案。</p>
+        <div class="chips"><span class="chip">🏛 <b>中科院高能物理研究所</b></span><span class="chip">📰 <b>Nature's 10</b></span><span class="chip">📅 2026-12-08</span></div>
+        <a class="item-link" href="http://www.ihep.cas.cn/xwdt2022/rd/202612/t20261208_8322636.html" target="_blank" rel="noopener">原文链接 →</a>
+      </article>
+      <article class="card">
+        <span class="tag tag-国际">国际</span>
+        <h3>ATLAS 将希格斯→双缪子衰变证据提升至 4.3σ</h3>
+        <p class="summary">联合 Run-2 与 Run-3 全部 447 fb⁻¹ 数据，在 125 GeV 附近观测到 H→μμ 信号，显著度 4.3σ（预期 3.0σ），为第二代费米子汤川耦合提供迄今最强直接检验。</p>
+        <div class="chips"><span class="chip">🏛 <b>CERN ATLAS 合作组</b></span><span class="chip">📰 <b>ATLAS Physics Briefing</b></span><span class="chip">📅 2026-12-08</span></div>
+        <a class="item-link" href="https://atlas.cern/Updates/News/Higgs-dimuon-Run3" target="_blank" rel="noopener">原文链接 →</a>
+      </article>
+    </div>
+  </div>
+  <article class="card" style="margin-top:16px">
+    <span class="tag tag-国际">国际</span>
+    <h3>Gaia 发布迄今最详细银河系星图：28 亿天体、新增 23 个休眠黑洞</h3>
+    <p class="summary">第四次数据发布基于 66 个月观测，给出约 28 亿颗恒星三维信息、400 万个太阳系天体与 2000 多颗系外行星，并新发现 23 个休眠黑洞（含 37 倍太阳质量的最重样本）。</p>
+    <div class="chips"><span class="chip">🏛 <b>ESA / Gaia DPAC</b></span><span class="chip">📰 <b>Nature News</b></span><span class="chip">📅 2026-12-02</span></div>
+    <a class="item-link" href="https://www.nature.com/articles/d41586-026-03929-9" target="_blank" rel="noopener">原文链接 →</a>
+  </article>
+</section>
+
+<!-- 01 -->
+<section class="block" id="s01">
+  <div class="sec-head"><div class="sec-badge">01</div><div><h2>物理与量子</h2><span class="sec-en">Physics &amp; Quantum</span></div></div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>阿秒干涉术首次解析水溶液中电子的再碰撞运动</h3>
+      <p class="summary">用红外强激光驱动电子在盐水薄膜中"飞去—返回"，通过水分子与氯离子发射的紫外光干涉图案，测得几百阿秒尺度的电子运动时间差，使液相阿秒电子动力学测量成为可能。</p>
+      <div class="chips"><span class="chip">🏛 <b>苏黎世联邦理工学院</b> (ETH)</span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41586-026-11387-6" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>无限层铜氧化物实现电子/空穴双向掺杂超导并观测单一费米面</h3>
+      <p class="summary">在无电荷库层的无限层铜基薄膜中同时实现电子与空穴掺杂超导（空穴侧 Tc 最高逾 60 K），并用 ARPES 首次直接看到铜氧面仅有一个费米面，为检验高温超导配对机理提供理想平台。</p>
+      <div class="chips"><span class="chip">🏛 <b>南方科技大学</b> · 量子科学中心 · 清华</span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-01</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41586-026-11486-4" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>中国科大实现固态钍-229 核光钟闭环运行，首次锁定 b、c 两条核跃迁谱线</h3>
+      <p class="summary">用 148 nm 连续激光探测掺钍氟化钙晶体核跃迁，连续闭环 30 小时，万秒平均频率不稳定度 1.2×10⁻¹³，并首次在同一装置锁定温度响应相反的两条谱线，为核钟热频移补偿提供新途径。</p>
+      <div class="chips"><span class="chip">🏛 <b>中国科学技术大学</b></span><span class="chip">📰 <b>Physical Review Letters</b></span><span class="chip">📅 2026-12-02</span></div>
+      <a class="item-link" href="https://mphy.ustc.edu.cn/2026/1202/c27337a761522/pagem.htm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="block" id="s02">
+  <div class="sec-head"><div class="sec-badge">02</div><div><h2>人工智能</h2><span class="sec-en">Artificial Intelligence</span></div></div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>OpenAI 称 AI 证伪广义庞加莱猜想，构造无穷多个"异种四维球"</h3>
+      <p class="summary">OpenAI 于 12 月 4 日宣布其模型证明光滑四维庞加莱猜想不成立，给出无限多个互不等价的四维球构造；成果以 6 篇手稿发布，尚未经独立同行评议，被 Nature 列为年度 AI 数学突破之一。</p>
+      <div class="chips"><span class="chip">🏛 <b>OpenAI</b></span><span class="chip">📰 <b>Nature News</b></span><span class="chip">📅 2026-12-05</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/d41586-026-03994-0" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>Motif-Mamba：以网络基元先验改进 Mamba 长序列建模</h3>
+      <p class="summary">在 Mamba 状态更新中加入低秩循环耦合，并用三节点 network motif 分布约束连接结构，在 6 项语言基准与跨日神经信号解码上稳定优于原版 Mamba，且保持随序列长度线性增长的开销。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院脑智卓越中心</b></span><span class="chip">📰 <b>NeurIPS 2026</b></span><span class="chip">📅 2026-12-06</span></div>
+      <a class="item-link" href="https://cebsit.cas.cn/xwen/kyjz/2026/202612/t20261207_8321975.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>WeGen2：610 亿参数原生像素空间统一多模态生成模型</h3>
+      <p class="summary">提出非对称 Mixture-of-Transformer 与渐进异构训练，把理解与生成统一在原生像素空间，总参数 61B、激活 7B，在 11 项生成/编辑基准上达到第一梯队，并开源权重。</p>
+      <div class="chips"><span class="chip">🏛 <b>上海交通大学</b> · 深圳先进院 MMLab</span><span class="chip">📰 <b>arXiv</b></span><span class="chip">📅 2026-12-01</span></div>
+      <a class="item-link" href="https://arxiv.org/abs/2612.01618" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="block" id="s03">
+  <div class="sec-head"><div class="sec-badge">03</div><div><h2>生命科学与医学</h2><span class="sec-en">Life Science &amp; Medicine</span></div></div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>Genuine-Seq 实现 CRISPR 诱导染色体级 DNA 重排的高分辨作图</h3>
+      <p class="summary">改造双链寡核苷酸探针并引入环化—线性化建库，使同一次双链断裂的两端落入同一测序分子，首次无偏捕获 CRISPR 脱靶位点之间的染色体碰撞，并在小鼠体内验证 LNP 递送下的剂量相关安全边界。</p>
+      <div class="chips"><span class="chip">🏛 <b>中国科学技术大学</b></span><span class="chip">📰 <b>Nature Structural &amp; Molecular Biology</b></span><span class="chip">📅 2026-12-07</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41594-026-01928-y" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>高危 HR+/HER2− 早期乳腺癌新辅助内分泌联合 ribociclib（RIBOLARIS Ⅱ期）</h3>
+      <p class="summary">1100 例高危患者接受 6 个月新辅助 ribociclib 联合内分泌治疗，1055 例可评估者中 51.8% 达到"复发风险低"标准并免于辅助化疗，治疗期间进展仅 1.9%，长期无远处转移生存数据尚待成熟。</p>
+      <div class="chips"><span class="chip">🏛 <b>SOLTI 研究组</b> · 巴塞罗那 Clínic</span><span class="chip">📰 <b>Nature Medicine</b></span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41591-026-04804-r" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>AAV 递送 HIV-1 IgG 抗体使 SHIV 感染婴儿猕猴停药后不反弹</h3>
+      <p class="summary">在新生儿猕猴模型中，早期抗逆转录病毒治疗期间单次注射携带 HIV-1 IgG 抗体的 AAV 载体，17 只治疗动物中 13 只（76%）在停药后维持严格病毒学控制，对照动物均在 3 周内反弹。</p>
+      <div class="chips"><span class="chip">🏛 <b>UF Scripps</b> · 俄勒冈国家灵长类中心</span><span class="chip">📰 <b>Science Translational Medicine</b></span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="https://www.science.org/doi/10.1126/scitranslmed.aei2422" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="block" id="s04">
+  <div class="sec-head"><div class="sec-badge">04</div><div><h2>能源与材料</h2><span class="sec-en">Energy &amp; Materials</span></div></div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>东南大学发布微波段可编程电磁衍射神经网络芯片，把柜机缩进"一枚硬币"</h3>
+      <p class="summary">用可编程信息超表面集成放大、检测、求和电路实现 17.7 ns 非线性激活，芯片仅 26.5×16.8 mm²、计算延迟 2.05 ns，每瓦每秒约 8300 亿次运算；无人机避障遮挡场景识别准确率约 86%。</p>
+      <div class="chips"><span class="chip">🏛 <b>东南大学</b> 信息科学与工程学院</span><span class="chip">📰 <b>中国科学报</b></span><span class="chip">📅 2026-12-10</span></div>
+      <a class="item-link" href="https://news.sciencenet.cn/sbhtmlnews/2026/12/392420.shtm?id=392420" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>福州大学提出层状晶态"锂—有机框架"固态电解质</h3>
+      <p class="summary">通过热调控诱导晶格内离子局部翻转，把 Li⁺ 迁移势垒降至约 150 meV，并借助低温熔融浸润改善固—固界面，使电解质兼顾宽电化学窗口、锂金属兼容性与低外压运行。</p>
+      <div class="chips"><span class="chip">🏛 <b>福州大学</b> · 首尔国立大学</span><span class="chip">📰 <b>Science</b></span><span class="chip">📅 2026-12-03</span></div>
+      <a class="item-link" href="https://www.science.org/doi/10.1126/science.aei8355" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>用颗粒堆积理论诊断并突破全固态电池复合电极性能上限</h3>
+      <p class="summary">韩国 KETI 与高丽大学团队用数字孪生、电化学建模与离散元反向设计，揭示高负载下"堆积受阻+离子渗流损失"的上限，构建三峰颗粒堆积结构，在 92 wt% 活性材料下实现 10.3 mAh cm⁻² 面容量。</p>
+      <div class="chips"><span class="chip">🏛 <b>韩国电子技术研究院 (KETI)</b> · 高丽大学</span><span class="chip">📰 <b>Nature Energy</b></span><span class="chip">📅 2026-12-03</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41560-026-02168-6" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="block" id="s05">
+  <div class="sec-head"><div class="sec-badge">05</div><div><h2>空间与天文</h2><span class="sec-en">Space &amp; Astronomy</span></div></div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>JWST 在猎户座星云超级木星 STORM 58 周围发现三颗系外卫星候选体</h3>
+      <p class="summary">对约 100 万年年龄、8.5 倍木星质量的 STORM 58 进行 JWST 时域测光，探测到 4 次亮度凹陷（4σ–24σ），最佳解释为 3 颗半径约 3、5、7 地球半径的系外卫星凌星，是迄今最强的系外卫星信号。</p>
+      <div class="chips"><span class="chip">🏛 <b>哈佛-史密森天体物理中心</b> (CfA)</span><span class="chip">📰 <b>ApJL</b></span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="https://aasnova.org/2026/12/09/three-exomoons-possibly-detected-in-the-orion-nebula/" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>136 个近邻星系"集体称重"：大质量星系中心暗物质密度低于主流模拟预期</h3>
+      <p class="summary">联合 MaNGA/CALIFA 恒星运动学与 FAST 外围气体运动数据，统一测量 136 个星系从中心到 20–50 kpc 的暗物质分布，发现大质量星系中心暗物质密度系统性偏低，对主流星系形成模拟提出关键检验。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院上海天文台</b></span><span class="chip">📰 <b>Nature Astronomy</b></span><span class="chip">📅 2026-11-26</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41550-026-03017-y" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>嫦娥六号月壤中发现纳米磁铁矿细脉，首次为月球曾有液态水提供岩石学证据</h3>
+      <p class="summary">在一粒约 80×55 μm 的月壤钛铁矿碎屑裂隙壁上，发现宽不足 200 nm、晶粒 5–15 nm 的磁铁矿细脉，排除污染与撞击熔体成因，指向陨石撞击致地下水冰短暂融化、与纳米铁反应沉淀矿物。</p>
+      <div class="chips"><span class="chip">🏛 <b>南京大学</b> · 国家纳米科学中心</span><span class="chip">📰 <b>Geochimica et Cosmochimica Acta</b></span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="http://www.stdaily.com/web/gdxw/2026-12/09/content_627029.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="block" id="s06">
+  <div class="sec-head"><div class="sec-badge">06</div><div><h2>气候与环境</h2><span class="sec-en">Climate &amp; Environment</span></div></div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>AMOC 减弱不太可能在变暖气候中令欧洲大面积降温</h3>
+      <p class="summary">用 72 组地球系统模式模拟区分 AMOC 减弱与全球增温效应，发现到 2100 年欧洲大部分地区仍将持续升温；仅爱尔兰、英国、冰岛及大西洋沿岸在 AMOC 中度减弱时可能净降温。</p>
+      <div class="chips"><span class="chip">🏛 <b>汉堡大学 CLICCS</b> · MPI-M · ETH</span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="https://doi.org/10.1038/s41586-026-11361-2" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>动物传粉者对世界作物的贡献：贡献全球年产量 13.4%</h3>
+      <p class="summary">迄今最全面的传粉者荟萃分析整合 80 个国家 893 项研究、436 种作物，发现近 90% 作物在产量或品质上受益于动物传粉；传粉者缺失平均使产量下降 55%、品质下降 30%。</p>
+      <div class="chips"><span class="chip">🏛 <b>宾夕法尼亚州立大学</b></span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41586-026-11389-4" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>气候塑造北温带植物群落性状—物候关系</h3>
+      <p class="summary">结合卫星物候数据与 107,245 个北温带植被样地的群落功能性状，发现株高、叶面积等性状与生长季起止的关系随温度、降水与辐射梯度系统性反转，草地/灌丛与森林中关系相反。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院植物研究所</b></span><span class="chip">📰 <b>Nature Ecology &amp; Evolution</b></span><span class="chip">📅 2026-12-02</span></div>
+      <a class="item-link" href="https://doi.org/10.1038/s41559-026-03252-6" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>南海残留扩张脊生命周期研究取得进展</h3>
+      <p class="summary">中科院南海海洋所团队围绕南海残留扩张脊的岩浆—构造演化开展系统研究，厘清其停止扩张后的深部过程与地貌响应，为理解边缘海扩张终止机制提供新约束。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院南海海洋研究所</b></span><span class="chip">📰 <b>Science Bulletin</b></span><span class="chip">📅 2026-12-02</span></div>
+      <a class="item-link" href="http://scsio.cas.cn/news/kydt/202612/t20261207_8321969.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="block" id="s07">
+  <div class="sec-head"><div class="sec-badge">07</div><div><h2>顶刊论文精选</h2><span class="sec-en">Top-Journal Paper Picks</span></div></div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>三维尘埃图揭示"超泡突破"塑造银河系与拉德克利夫波</h3>
+      <p class="summary">基于 LAMOST 与 Gaia 数据构建太阳邻域高精度三维尘埃图，发现约 30 个星际超泡，证实拉德克利夫波并非银河整体振荡的独立结构，而是多个超泡交错叠加的视觉效果，终结多年成因争议。</p>
+      <div class="chips"><span class="chip">🏛 <b>北京师范大学</b></span><span class="chip">📰 <b>Nature</b> (660, 362–367)</span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/s41586-026-11364-z" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>VOLGA：度伐利尤单抗联合恩诺单抗改善肌层浸润性膀胱癌生存</h3>
+      <p class="summary">III 期 VOLGA 试验显示，围手术期度伐利尤单抗联合新辅助恩诺单抗（±曲美木单抗）显著改善肌层浸润性膀胱癌无事件生存，24 个月 EFS 达 63.5%，对照单纯手术为 45.1%，总生存亦获益。</p>
+      <div class="chips"><span class="chip">🏛 <b>伦敦玛丽女王大学 Barts 癌症研究所</b></span><span class="chip">📰 <b>NEJM</b></span><span class="chip">📅 2026-12-10</span></div>
+      <a class="item-link" href="https://www.nejm.org/doi/10.1056/NEJMoa2608323" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>组蛋白修饰调控棉纤维伸长的分子网络获解析</h3>
+      <p class="summary">绘制棉花纤维单细胞伸长期全基因组组蛋白修饰图谱，锁定连接表观调控与纤维伸长的关键转录因子，揭示"组蛋白修饰抑制—bHLH 蛋白互作解抑制"的双重调控机制，为纤维品质改良提供靶点。</p>
+      <div class="chips"><span class="chip">🏛 <b>中国农科院棉花研究所</b></span><span class="chip">📰 <b>New Phytologist</b></span><span class="chip">📅 2026-12-06</span></div>
+      <a class="item-link" href="https://cricaas.com.cn/xwdt/mtbd/5c37b992e1b84441a31d3b80152899e7.htm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="block" id="s08">
+  <div class="sec-head"><div class="sec-badge">08</div><div><h2>社评与政策</h2><span class="sec-en">Opinion &amp; Policy</span></div></div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>第十九届中国青年科学家奖评选表彰工作启动</h3>
+      <p class="summary">中组部、人社部、中国科协、共青团中央联合印发通知启动评选，面向基础研究、工程技术创新、成果转化领域青年人才，成果贡献须主要在国内完成；实行代表作评价、分类评价，并向企业一线、西部边远地区和女性人才倾斜。</p>
+      <div class="chips"><span class="chip">🏛 <b>中国科协</b> 等四部门</span><span class="chip">📰 <b>中国科协通知公告</b></span><span class="chip">📅 2026-12-09</span></div>
+      <a class="item-link" href="https://www.cast.org.cn/xw/tzgg/ZZRC/art/2026/art_9edc3bdf5834431e8f97add48a819375.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>英国伦理机构建议将人类胚胎体外培养"14 天准则"放宽至 30 天</h3>
+      <p class="summary">英国纳菲尔德生物伦理学委员会提交报告，建议把人类胚胎体外培养上限由 14 天延至 30 天，以便研究流产、器官发育等受时间阈值限制的课题；报告基于约 18 个月的评估与公众咨询。</p>
+      <div class="chips"><span class="chip">🏛 <b>纳菲尔德生物伦理学委员会</b></span><span class="chip">📰 <b>中国科学报</b> (据 Science)</span><span class="chip">📅 2026-12-10</span></div>
+      <a class="item-link" href="https://news.sciencenet.cn/sbhtmlnews/2026/12/392412.shtm?id=392412" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>美参众两院就《2026 NASA 授权法案》达成协议，授权 2027 财年 260 亿美元</h3>
+      <p class="summary">法案首次授权建设永久性月球基地，要求继续"阿尔忒弥斯"载人探月（2028 年登月），将国际空间站运行延至 2032 年 9 月并过渡到商业空间站，同时维持行星防御协调办公室与航空研究。</p>
+      <div class="chips"><span class="chip">🏛 <b>美参议院商务委员会</b> · NASA</span><span class="chip">📰 <b>官方新闻稿</b></span><span class="chip">📅 2026-12-08</span></div>
+      <a class="item-link" href="https://www.commerce.senate.gov/press/dem/release/nasa-authorization-act-of-2026-ensures-u-s-will-remain-global-leader-in-space-exploration/" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>本期来源链接（Sources）</h2>
+    <p class="foot-sub">共 29 条可点击来源，按"国际学术期刊与机构"与"国内机构与媒体"分组列出。</p>
+    <div class="link-groups">
+      <div>
+        <h4>国际学术期刊与机构</h4>
+        <ul>
+          <li><a href="https://atlas.cern/Updates/News/Higgs-dimuon-Run3" target="_blank" rel="noopener"><span class="src">CERN ·</span> ATLAS 希格斯→双缪子 4.3σ</a></li>
+          <li><a href="https://www.nature.com/articles/d41586-026-03929-9" target="_blank" rel="noopener"><span class="src">Nature News ·</span> Gaia 最详细银河星图</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-026-11387-6" target="_blank" rel="noopener"><span class="src">Nature ·</span> 阿秒干涉术（水溶液电子再碰撞）</a></li>
+          <li><a href="https://www.nature.com/articles/d41586-026-03994-0" target="_blank" rel="noopener"><span class="src">Nature News ·</span> OpenAI 证伪广义庞加莱猜想</a></li>
+          <li><a href="https://www.nature.com/articles/s41591-026-04804-r" target="_blank" rel="noopener"><span class="src">Nature Medicine ·</span> RIBOLARIS 乳腺癌试验</a></li>
+          <li><a href="https://www.science.org/doi/10.1126/scitranslmed.aei2422" target="_blank" rel="noopener"><span class="src">Sci Transl Med ·</span> AAV-HIV 婴儿猕猴</a></li>
+          <li><a href="https://www.nature.com/articles/s41560-026-02168-6" target="_blank" rel="noopener"><span class="src">Nature Energy ·</span> 全固态电池三峰堆积电极</a></li>
+          <li><a href="https://aasnova.org/2026/12/09/three-exomoons-possibly-detected-in-the-orion-nebula/" target="_blank" rel="noopener"><span class="src">ApJL ·</span> 猎户座三颗系外卫星候选</a></li>
+          <li><a href="https://doi.org/10.1038/s41586-026-11361-2" target="_blank" rel="noopener"><span class="src">Nature ·</span> AMOC 减弱与欧洲温度</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-026-11389-4" target="_blank" rel="noopener"><span class="src">Nature ·</span> 传粉者对世界作物的贡献</a></li>
+          <li><a href="https://www.nejm.org/doi/10.1056/NEJMoa2608323" target="_blank" rel="noopener"><span class="src">NEJM ·</span> VOLGA 膀胱癌试验</a></li>
+          <li><a href="https://news.sciencenet.cn/sbhtmlnews/2026/12/392412.shtm?id=392412" target="_blank" rel="noopener"><span class="src">Science/中国科学报 ·</span> 14→30 天胚胎准则</a></li>
+          <li><a href="https://www.commerce.senate.gov/press/dem/release/nasa-authorization-act-of-2026-ensures-u-s-will-remain-global-leader-in-space-exploration/" target="_blank" rel="noopener"><span class="src">美参议院 ·</span> 2026 NASA 授权法案</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>国内机构与媒体</h4>
+        <ul>
+          <li><a href="http://www.cas.cn/cm/202612/t20261209_5125994.shtml" target="_blank" rel="noopener"><span class="src">新华社/中科院 ·</span> HIAF 通过国家验收</a></li>
+          <li><a href="http://www.ihep.cas.cn/xwdt2022/rd/202612/t20261208_8322636.html" target="_blank" rel="noopener"><span class="src">Nature's 10 ·</span> 黄燕萍（胶球猎人）</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-026-11486-4" target="_blank" rel="noopener"><span class="src">Nature ·</span> 无限层铜氧化物双向掺杂超导</a></li>
+          <li><a href="https://mphy.ustc.edu.cn/2026/1202/c27337a761522/pagem.htm" target="_blank" rel="noopener"><span class="src">PRL ·</span> 钍-229 核光钟（中国科大）</a></li>
+          <li><a href="https://cebsit.cas.cn/xwen/kyjz/2026/202612/t20261207_8321975.html" target="_blank" rel="noopener"><span class="src">NeurIPS 2026 ·</span> Motif-Mamba</a></li>
+          <li><a href="https://arxiv.org/abs/2612.01618" target="_blank" rel="noopener"><span class="src">arXiv ·</span> WeGen2 多模态生成</a></li>
+          <li><a href="https://www.nature.com/articles/s41594-026-01928-y" target="_blank" rel="noopener"><span class="src">NSMB ·</span> Genuine-Seq（中国科大）</a></li>
+          <li><a href="https://news.sciencenet.cn/sbhtmlnews/2026/12/392420.shtm?id=392420" target="_blank" rel="noopener"><span class="src">中国科学报 ·</span> 东南大学微波神经网络芯片</a></li>
+          <li><a href="https://www.science.org/doi/10.1126/science.aei8355" target="_blank" rel="noopener"><span class="src">Science ·</span> 福州大学锂—有机框架电解质</a></li>
+          <li><a href="https://www.nature.com/articles/s41550-026-03017-y" target="_blank" rel="noopener"><span class="src">Nature Astronomy ·</span> 136 星系暗物质</a></li>
+          <li><a href="http://www.stdaily.com/web/gdxw/2026-12/09/content_627029.html" target="_blank" rel="noopener"><span class="src">科技日报 ·</span> 嫦娥六号磁铁矿细脉</a></li>
+          <li><a href="https://doi.org/10.1038/s41559-026-03252-6" target="_blank" rel="noopener"><span class="src">Nat Ecol Evol ·</span> 性状—物候关系</a></li>
+          <li><a href="http://scsio.cas.cn/news/kydt/202612/t20261207_8321969.html" target="_blank" rel="noopener"><span class="src">Science Bulletin ·</span> 南海残留扩张脊</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-026-11364-z" target="_blank" rel="noopener"><span class="src">Nature ·</span> 三维尘埃图与拉德克利夫波</a></li>
+          <li><a href="https://cricaas.com.cn/xwdt/mtbd/5c37b992e1b84441a31d3b80152899e7.htm" target="_blank" rel="noopener"><span class="src">New Phytologist ·</span> 棉纤维组蛋白调控</a></li>
+          <li><a href="https://www.cast.org.cn/xw/tzgg/ZZRC/art/2026/art_9edc3bdf5834431e8f97add48a819375.html" target="_blank" rel="noopener"><span class="src">中国科协 ·</span> 中国青年科学家奖启动</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">
+      本报告由 <code>daily-stem-report</code> 技能自动编排生成，所有条目均经来源页抓取核验标题与发布日期，链接指向原始出处。
+      内容仅供科研信息参考，不构成任何投资或医疗建议。如发现链接失效或信息有误，欢迎反馈更正。
+      本期配色按"周几轮换"规则生成：周四 → 生命绿（#059669 / #047857）。
+    </p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+  var btn=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>400){btn.classList.add('show')}else{btn.classList.remove('show')}
+  });
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body>
+</html>
