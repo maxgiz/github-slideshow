@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM 科学前沿日报 · 2026-12-18</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230891b2'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --accent:#0891b2;
+    --accent-dark:#0e7490;
+    --accent-soft:#cffafe;
+    --accent-ink:#155e75;
+    --domestic:#059669;
+    --intl:#7c3aed;
+    --ink:#0f172a;
+    --muted:#475569;
+    --faint:#94a3b8;
+    --bg:#f5fbfc;
+    --card:#ffffff;
+    --border:#d9e9ee;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);
+    color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.20),transparent 45%),
+               radial-gradient(circle at 10% 90%,rgba(255,255,255,.10),transparent 40%);pointer-events:none}
+  .hero-inner{position:relative;z-index:1}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+  .kicker .dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+  h1.title{font-size:clamp(28px,4.6vw,44px);margin:18px 0 8px;letter-spacing:.01em;font-weight:800}
+  .subtitle{font-size:16px;opacity:.94;max-width:720px;margin:0 0 22px}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}
+  .meta-row span b{font-weight:700}
+  .theme-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;font-size:13px}
+  .theme-chip i{width:12px;height:12px;border-radius:3px;background:#fff;display:inline-block}
+
+  nav.quick{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  nav.quick .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+  nav.quick .wrap::-webkit-scrollbar{display:none}
+  nav.quick a{flex:0 0 auto;padding:6px 12px;border-radius:8px;font-size:13px;color:var(--muted);white-space:nowrap;transition:.15s}
+  nav.quick a:hover{background:var(--accent-soft);color:var(--accent-ink)}
+
+  section.block{padding:34px 0 6px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .sec-badge{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 16px rgba(8,145,178,.35)}
+  .sec-head h2{margin:0;font-size:clamp(20px,3vw,26px);font-weight:800}
+  .sec-head .sec-en{display:block;font-size:12px;color:var(--faint);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+
+  .hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(15,23,42,.05),0 18px 40px rgba(15,23,42,.10);border-color:#aee0ea}
+  .hero-card.lead{background:linear-gradient(135deg,#fff,var(--accent-soft));border:1px solid var(--border)}
+  .card h3{margin:8px 0 8px;font-size:17px;line-height:1.4;font-weight:700}
+  .hero-card.lead h3{font-size:20px;color:var(--accent-ink)}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .card .summary{color:#334155}
+
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.03em}
+  .tag-国内{background:#d1fae5;color:var(--domestic)}
+  .tag-国际{background:#ede9fe;color:var(--intl)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .chip{font-size:12px;color:var(--muted);background:#eff7f9;border:1px solid var(--border);padding:4px 10px;border-radius:7px;white-space:nowrap}
+  .chip b{color:var(--ink);font-weight:600}
+
+  .item-link{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--accent-ink);transition:gap .15s}
+  .item-link:hover{gap:9px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+
+  footer{background:#08202a;color:#b8d3dc;margin-top:48px;padding:40px 0 30px}
+  footer h2{color:#fff;font-size:18px;margin:0 0 6px}
+  footer .foot-sub{color:#7aa0ad;font-size:13px;margin-bottom:22px}
+  .link-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px}
+  .link-groups h4{color:#fff;font-size:13.5px;margin:0 0 10px;letter-spacing:.04em;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .link-groups ul{list-style:none;margin:0;padding:0}
+  .link-groups a{display:block;font-size:12.5px;color:#92b3bf;padding:4px 0;line-height:1.45;border-bottom:1px dashed rgba(255,255,255,.07);transition:.15s;word-break:break-word}
+  .link-groups a:hover{color:#fff;background:rgba(255,255,255,.04);padding-left:6px}
+  .link-groups a .src{color:#d5e6eb;font-weight:600}
+  .foot-note{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#7aa0ad;line-height:1.7}
+  .foot-note code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:4px;color:#e2eff3;font-size:11.5px}
+
+  #toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:18px;cursor:pointer;
+    box-shadow:0 6px 18px rgba(8,145,178,.4);opacity:0;pointer-events:none;transition:.2s;z-index:60}
+  #toTop.show{opacity:1;pointer-events:auto}
+
+  @media(max-width:820px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid,.grid-3{grid-template-columns:1fr}
+    .link-groups{grid-template-columns:1fr}
+    header.hero{padding:34px 0 28px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="kicker"><span class="dot"></span>STEM FRONTIER DAILY · 科学前沿日报</span>
+    <h1 class="title">STEM 科学前沿日报</h1>
+    <p class="subtitle">汇聚全球最新科研论文、科技进展、学术杂志与社评政策动态，国内与国际并重，每日一期。</p>
+    <div class="meta-row">
+      <span>📅 <b>2026 年 12 月 18 日</b> 星期五</span>
+      <span>📰 本期 <b>第 011 期</b></span>
+      <span>📊 共收录 <b>28</b> 条动态 · <b>9</b> 个板块</span>
+      <span class="theme-chip"><i></i> 今日配色：宇宙青 Cosmos Cyan</span>
+    </div>
+  </div>
+</header>
+
+<nav class="quick">
+  <div class="wrap">
+    <a href="#s00">00 头条速览</a>
+    <a href="#s01">01 物理与量子</a>
+    <a href="#s02">02 人工智能</a>
+    <a href="#s03">03 生命科学与医学</a>
+    <a href="#s04">04 能源与材料</a>
+    <a href="#s05">05 空间与天文</a>
+    <a href="#s06">06 气候与环境</a>
+    <a href="#s07">07 顶刊论文精选</a>
+    <a href="#s08">08 社评与政策</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 00 -->
+<section class="block" id="s00">
+  <div class="sec-head"><div class="sec-badge">00</div><div><h2>头条速览</h2><span class="sec-en">Headline Snapshot</span></div></div>
+  <div class="hero-grid">
+    <article class="card hero-card lead">
+      <span class="tag tag-国内">国内</span>
+      <h3>每秒百亿次！我国超导单光子探测速率刷新纪录</h3>
+      <p class="summary">中科院上海微系统与信息技术研究所联合上海技物所研制出 112 像素（106 像素有效）超导纳米线单光子探测器并行阵列，实现 11.7 Gcps 计数率和 83.5% 峰值系统探测效率，计数率较国际最好水平提升近一个数量级，为深空激光通信、高速量子通信与大规模光量子信息处理提供核心器件基础。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院上海微系统所</b> · 上海技物所</span><span class="chip">📰 <b>Optica / 科学网</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://news.sciencenet.cn/htmlnews/2026/12/576491.shtm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <article class="card">
+        <span class="tag tag-国内">国内</span>
+        <h3>国家太空领域"两个中心"挂牌运行</h3>
+        <p class="summary">国家太空安全应急处置控制中心和国家空间目标监视中心正式挂牌运行，前者负责我国航天器太空活动安全监管与太空安全事件协调处置，后者负责空间目标监视，将统筹航天器频轨资源规划布局、强化空间态势感知资源融合。</p>
+        <div class="chips"><span class="chip">🏛 <b>国家航天局</b></span><span class="chip">📰 <b>新华社</b></span><span class="chip">📅 2026-12-17</span></div>
+        <a class="item-link" href="https://www.cnsa.gov.cn/n6758823/n6758838/c10827960/content.html" target="_blank" rel="noopener">原文链接 →</a>
+      </article>
+      <article class="card">
+        <span class="tag tag-国际">国际</span>
+        <h3>Anthropic 发布数百条 AI 生物学"猜想"，并出资 1 亿美元征集验证</h3>
+        <p class="summary">数千个 Claude 智能体扫描公共基因组与蛋白结构数据库，从数百万条线索中筛出数百条"计算有据、未经实验证实"的生物学猜想（含类 CRISPR 基因编辑器、人脑中被忽略的基因、8/16 字母密码子设想），公司出资最高 1 亿美元资助外部验证，同时引发"把验证苦活外包给学界"的批评。</p>
+        <div class="chips"><span class="chip">🏛 <b>Anthropic</b></span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-17</span></div>
+        <a class="item-link" href="https://www.nature.com/articles/d41586-026-04156-y" target="_blank" rel="noopener">原文链接 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section class="block" id="s01">
+  <div class="sec-head"><div class="sec-badge">01</div><div><h2>物理与量子</h2><span class="sec-en">Physics &amp; Quantum</span></div></div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>Quantinuum 三项新研究收官"突破之年"：三维自旋冰中观测磁单极子</h3>
+      <p class="summary">在 98 比特离子阱处理器 Helios 上用 96 比特构建三维自旋冰晶格，直接观测磁单极子在"受限场"开/关下的束缚与解离，并首次在三维格点规范场中看到磁通膜被穿孔、电通量弦断裂；另以备用比特改写电路，使单步误差与运行时间各降约一半。</p>
+      <div class="chips"><span class="chip">🏛 <b>Quantinuum</b> · TUM · LMU</span><span class="chip">📰 <b>Quantinuum 官方博客</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.quantinuum.com/blog/three-new-studies-cap-a-breakthrough-year-for-quantinuum" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>物理学家提出全新核衰变模式："同时 α-β 衰变"</h3>
+      <p class="summary">提出原子核在单次量子跃迁中同时放出 α 粒子与 β 粒子的新模式，理论给出钟形 α 能谱，可无需额外参数修正地解释 1970 年代以来归因于"β 缓发 α 衰变"的观测谱，并筛出 10 个可实验验证候选核素。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院近代物理研究所</b> · 瑞典 KTH</span><span class="chip">📰 <b>Physical Review Letters</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="http://english.cas.ac.cn/newsroom/research-news/202612/t20261211_1238610.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="block" id="s02">
+  <div class="sec-head"><div class="sec-badge">02</div><div><h2>人工智能</h2><span class="sec-en">Artificial Intelligence</span></div></div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>要让 AI 模型适配小设备，就把它微调时的"训练笔记"压缩</h3>
+      <p class="summary">MIT CSAIL 提出 LARS（低内存激活秩子空间）方法，把微调时逐层写出的"中间激活"压缩为低秩摘要，相比主流 PEFT 在 GPU 上省内存 23%+、CPU 上省 47%，在树莓派 5 上长上下文微调再多省 9%，能耗约为基线的 88%。</p>
+      <div class="chips"><span class="chip">🏛 <b>MIT CSAIL</b> · 哈佛大学</span><span class="chip">📰 <b>MIT News / AACL 2026</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>混合整数规划并行求解与 LLM 自动设计求解器双双突破</h3>
+      <p class="summary">中科院软件所提出"非对称协同搜索"框架，在 MIPLIB 2017 的 298 个困难算例上，128 线程协同搜索取得 20.77 的中位加速比；同时提出 LLM 驱动的求解器自动研发框架 AutoLocalMIP，通过算法级与工程级两阶段代码优化迭代生成更优求解器，论文被 AAAI 2027 主会接收。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院软件研究所</b></span><span class="chip">📰 <b>AAAI 2027</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.cas.cn/syky/202612/t20261215_5126523.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="block" id="s03">
+  <div class="sec-head"><div class="sec-badge">03</div><div><h2>生命科学与医学</h2><span class="sec-en">Life Science &amp; Medicine</span></div></div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>单神经元分辨率的小鼠全脑连接图谱</h3>
+      <p class="summary">NIH BRAIN Initiative 细胞普查网络发布迄今最完整的小鼠全脑连接图谱：细胞类型特异性的投射图、单轴突/单树突重建与胞体分布，评述指出其揭示此前未知的通路与功能，是"单神经元分辨率"全脑接线图。</p>
+      <div class="chips"><span class="chip">🏛 <b>BRAIN Initiative Cell Census Network</b></span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-16</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/d41586-026-03690-z" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>一疗程天然肽让老年造血干细胞"重焕青春"</h3>
+      <p class="summary">痛觉神经末梢释放的肽（与偏头痛相关的那类分子）短期给药后，使衰老造血干细胞恢复年轻特征——重新偏向生成 B/T 淋巴细胞、减少炎症性髓系输出，为"神经—造血干细胞"串扰提供新的抗衰老干预点。</p>
+      <div class="chips"><span class="chip">🏛 <b>威斯康星大学麦迪逊分校</b></span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-16</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/d41586-026-04087-z" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>新基因变异提升大豆蛋氨酸与蛋白含量</h3>
+      <p class="summary">基于 438 份重测序材料定位首个调控大豆种子蛋氨酸含量的基因 SM1（AK-HSDH）；Hap1 启动子中 901 bp 插入引入 GmABI4 结合位点从而增强表达，提高蛋氨酸与总蛋白且不牺牲含油量，并开发出高通量分子筛选标记。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院华南植物园</b></span><span class="chip">📰 <b>Plant Biotechnology Journal</b></span><span class="chip">📅 2026-12-16</span></div>
+      <a class="item-link" href="https://english.cas.cn/newsroom/research-news/202612/t20261216_1243768.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>首次发现植物病毒编码功能性环状 RNA</h3>
+      <p class="summary">华南农大团队在水稻条纹花叶病毒（RSMV）中鉴定到长 125 nt 的 circRNA（RSMV-circL(+)125），其过表达可显著提高病毒复制子与基因组 RNA 积累、加重症状，并与茉莉酸、水杨酸介导的免疫响应减弱相关，首次证明植物病毒可编码具生物学功能的 circRNA。</p>
+      <div class="chips"><span class="chip">🏛 <b>华南农业大学</b> 植物保护学院</span><span class="chip">📰 <b>PNAS</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="http://news.sciencenet.cn/htmlnews/2026/12/576513.shtm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>辣椒疫霉菌靠 WY/LWY 效应子压制植物 ETI 免疫</h3>
+      <p class="summary">研究团队以效应子组学策略高通量筛选 362 个辣椒疫霉 RXLR 效应子，鉴定出 S224 及同源蛋白 S224-2 可抑制由 PcE224 触发的超敏反应；S224 由 1 个 WY 与 4 个 LWY 结构域组成、须全长并在细胞核内积累才具抑制活性，并与 NbPP2A-A 等宿主蛋白互作，为改良作物持久抗性提供新靶点。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院微生物研究所</b></span><span class="chip">📰 <b>The Plant Journal</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.cas.cn/syky/202612/t20261210_5126081.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="block" id="s04">
+  <div class="sec-head"><div class="sec-badge">04</div><div><h2>能源与材料</h2><span class="sec-en">Energy &amp; Materials</span></div></div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>可生物降解"面条电池"为医疗植入器件供电</h3>
+      <p class="summary">提出"吃电"方案：可吞咽的细长"面条电池"采用生物相容的锌-金电化学体系，借胃肠道液体发电，磁导航对接精度达 96%，在鼠与猪模型中为植入器件持续供电约 24 小时，耗尽后自行脱开降解，实现每日吞服续电。</p>
+      <div class="chips"><span class="chip">🏛 <b>中美合作团队</b></span><span class="chip">📰 <b>Science</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.eurekalert.org/news-releases/1155718" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>准单晶厚膜实现无滤光片窄带成像</h3>
+      <p class="summary">山东大学团队以"刮涂与溶剂介导热压"制备出缺陷态密度低至 2.72×10¹¹ cm⁻³ 的溴化铅铯准单晶厚膜，载流子寿命由 5.97 ns 升至 65.15 ns；50 μm 厚膜探测器实现半峰宽 12.3 nm 带边窄带响应、比探测率 2.9×10¹¹ Jones，光谱抑制比提高到 200。</p>
+      <div class="chips"><span class="chip">🏛 <b>山东大学</b> 晶体材料研究院</span><span class="chip">📰 <b>Advanced Materials</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="http://news.sciencenet.cn/htmlnews/2026/12/576485.shtm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>512 阵元象限交错环阵光声断层成像系统问世</h3>
+      <p class="summary">中科院苏州医工所研制 QIRA-PAT 系统，支持 128–512 接收通道灵活配置，仅用一组 128 阵元子阵即可获得接近全阵列的三维成像质量；配套声速自适应三维重建方法可提升离焦区分辨率，并在活体同系心脏移植模型中实现三维定位、血氧分布成像与搏动观测。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院苏州生物医学工程技术研究所</b></span><span class="chip">📰 <b>Photoacoustics</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.cas.cn/syky/202612/t20261210_5126082.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="block" id="s05">
+  <div class="sec-head"><div class="sec-badge">05</div><div><h2>空间与天文</h2><span class="sec-en">Space &amp; Astronomy</span></div></div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>日本 SLIM 着陆器发现月球地幔岩石，为月球分异提供证据</h3>
+      <p class="summary">日本 SLIM 着陆器在月面发现富含橄榄石碎屑（厘米级）的岩石"Dalmatian"，其镁铁比等特征与月幔来源一致，被认为由大型撞击挖掘至地表；配套论文以 10 块岩石组合重建岩浆洋冷却—月幔翻转—部分熔融序列。</p>
+      <div class="chips"><span class="chip">🏛 <b>JAXA</b> · 立教大学</span><span class="chip">📰 <b>Science</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.eurekalert.org/news-releases/1155720" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>AI 方法从"超短弧"观测确定近地小行星轨道</h3>
+      <p class="summary">针对巡天中"超短弧"观测难以定轨的难题，将元启发式优化与物理约束极限学习机结合（MH-PIELM），用候选轨道引导初始化，在真实发现夜观测上给出可衔接最小二乘精化的初轨，并可用于次日位置预报与撞击风险评估。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院上海天文台</b> · 暨南大学</span><span class="chip">📰 <b>Astronomy &amp; Astrophysics</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://english.cas.cn/newsroom/research-news/202612/t20261217_1243903.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="block" id="s06">
+  <div class="sec-head"><div class="sec-badge">06</div><div><h2>气候与环境</h2><span class="sec-en">Climate &amp; Environment</span></div></div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>彻底而高效地"拆解"永久化学品（PFAS）</h3>
+      <p class="summary">紫外光+等离激元催化剂（约 1 nm 的 Pd/Pt 负载于多孔二氧化硅纳米球）在室温、仅以低强度 UVA 为能量输入下，72 小时内使 PFOA 与 PFOS 的氟释放率接近 100%，逐个"拔氟换氢"，未检出短链 PFAS 中间体累积，催化剂原料成本约 3.8 美元/克。</p>
+      <div class="chips"><span class="chip">🏛 <b>耶鲁大学</b></span><span class="chip">📰 <b>Nature Water</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.eurekalert.org/news-releases/1156551" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>强飓风登陆后衰减更快，弱风暴滞留更久</h3>
+      <p class="summary">分析 1979–2024 年全球 885 个登陆热带气旋发现"分化趋势"：强气旋登陆后风速衰减到登陆值 37% 所需时间比 1979–2001 年缩短 18.6%，弱气旋反而延长 14.5%；登陆后 24 小时内强风暴近岸 50 km 降雨增约 46%，弱风暴在内陆降雨增约 26%。</p>
+      <div class="chips"><span class="chip">🏛 <b>得克萨斯大学奥斯汀分校</b></span><span class="chip">📰 <b>Nature Communications</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.eurekalert.org/news-releases/1156562" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>增温不只改变土壤碳总量，更驱动碳组分"重组"</h3>
+      <p class="summary">中科院武汉植物园基于全球野外增温实验数据发现，增温对土壤有机碳总量影响较小，但矿物结合态有机碳（MAOC）小幅上升、颗粒态有机碳（POC）减少；增温幅度决定响应方向，持续时间决定长期动态，2℃/4.8℃ 情景模拟显示组分非线性、时间依赖的重组特征。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院武汉植物园</b></span><span class="chip">📰 <b>PNAS</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.cas.cn/syky/202612/t20261207_5125761.shtml" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>羟基自由基氧化可显著削弱大气内毒素免疫毒性</h3>
+      <p class="summary">北大团队构建 •OH 非均相氧化模拟暴露舱，发现 •OH 氧化后内毒素（LPS）诱导大鼠 IL-1β、IL-6、TNF-α 升高能力下降 47%–58%，内毒素活性降低约 40%，机制涉及糖苷键与葡糖胺骨架断裂、阻碍 TLR4–MD-2 二聚化；与团队此前"臭氧氧化增强致贫血效应"结论形成对照。</p>
+      <div class="chips"><span class="chip">🏛 <b>北京大学</b> 环境科学与工程学院</span><span class="chip">📰 <b>Environmental Science &amp; Technology</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://cese.pku.edu.cn/kycg/b1a575db790e4eaf81f552f76b1ae481.htm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="block" id="s07">
+  <div class="sec-head"><div class="sec-badge">07</div><div><h2>顶刊论文精选</h2><span class="sec-en">Top-Journal Paper Picks</span></div></div>
+  <div class="grid grid-3">
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>Cell：紫杉醇生物合成网络全解码，烟草底盘实现异源从头合成</h3>
+      <p class="summary">中国农科院深圳基因组所团队解析出涵盖 4 个功能模块、18 条分支途径、32 个酶基因、44 种紫杉烷的生物合成网络，锁定 C13-乙酰氧基紫杉烷通路与红豆杉"保护—释放"代谢策略，并将巴卡亭Ⅲ与侧链合成基因导入烟草底盘，实现紫杉醇从头合成且产量达红豆杉针叶天然水平。</p>
+      <div class="chips"><span class="chip">🏛 <b>中国农科院深圳基因组所</b> 闫建斌团队</span><span class="chip">📰 <b>Cell</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="http://news.sciencenet.cn/htmlnews/2026/12/576506.shtm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>Nature：IDPFold2 单一框架统一预测蛋白质动态构象</h3>
+      <p class="summary">上海交大与哥本哈根大学提出生成式框架 IDPFold2，借"混合专家"路由将刚性折叠域交给"折叠专家"、柔性无序区交给"无序专家"，首次在单一模型内覆盖从单结构域到多结构域、多聚体复合物的动态构象预测，可揭示致病蛋白瞬时暴露的"隐藏结合位点"，权重、数据与代码已开源。</p>
+      <div class="chips"><span class="chip">🏛 <b>上海交通大学</b> 陈海峰团队 · 哥本哈根大学</span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="http://news.sciencenet.cn/htmlnews/2026/12/576502.shtm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>Science：三维电子衍射"看清"柔性分子筛随气压的结构演化</h3>
+      <p class="summary">大连化物所团队把气体吸附预处理系统集成进电镜，建立"气体吸附晶体学"方法，实现全倾转范围三维电子衍射；发现吸附等温线相同的样品可分别发生大幅骨架畸变或保持刚性，RHO 型 DNL-6 中 8 元环窗口随 CO₂ 压力升高逐渐张开、钾离子在笼间多次迁移，相关研究历时十年攻关。</p>
+      <div class="chips"><span class="chip">🏛 <b>中科院大连化学物理研究所</b></span><span class="chip">📰 <b>Science</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.science.org/doi/10.1126/science.aec6639" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="block" id="s08">
+  <div class="sec-head"><div class="sec-badge">08</div><div><h2>社评与政策</h2><span class="sec-en">Opinion &amp; Policy</span></div></div>
+  <div class="grid">
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>联合国陷入动荡——这将如何损害科学</h3>
+      <p class="summary">古特雷斯年底卸任、继任人选在 15 国间严重分裂，叠加美国退出多个联合国机构与条约、多国欠缴摊款导致"财政崩溃"风险；文章逐条梳理对 WHO、IPCC 等科学相关机构及气候、生物多样性、全球卫生治理的连锁冲击。</p>
+      <div class="chips"><span class="chip">🏛 <b>Nature 新闻团队</b></span><span class="chip">📰 <b>Nature</b></span><span class="chip">📅 2026-12-16</span></div>
+      <a class="item-link" href="https://www.nature.com/articles/d41586-026-04035-6" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国际">国际</span>
+      <h3>65 位科学家致函联合国，要求正视化石燃料行业对气候科学的影响</h3>
+      <p class="summary">65 位科学家（含 Michael E. Mann、Daniel Kammen、Robert Bullard）致函 IPCC，要求推迟本轮方法学报告（CDR/CCUS）截止、全面重审 CCS 文献，并公开每篇被引文献的资助来源、改革利益冲突规则；背景是 ProPublica/Drilled 揭露产油国与油企长期塑造 CCS"科学基础"。</p>
+      <div class="chips"><span class="chip">🏛 <b>ProPublica</b> · Drilled</span><span class="chip">📰 <b>ProPublica</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://www.propublica.org/article/climate-scientists-united-nations-fossil-fuels-carbon-capture" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>中科院发布"地球观测与导航"重点专项 2026 年度申报指南</h3>
+      <p class="summary">中国科学院作为主责单位公布国家重点研发计划"地球观测与导航"重点专项 2026 年度项目申报指南，要求项目整体申报并覆盖全部考核指标，采用一轮申报程序、通过国家科技管理信息系统填报，并明确吸纳优秀青年和女性科研人员领衔承担任务。</p>
+      <div class="chips"><span class="chip">🏛 <b>中国科学院</b></span><span class="chip">📰 <b>科技部平台 / 科学网</b></span><span class="chip">📅 2026-12-17</span></div>
+      <a class="item-link" href="https://service.most.gov.cn/kjjh_tztg_all/20261216/5969.html" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+    <article class="card">
+      <span class="tag tag-国内">国内</span>
+      <h3>社评：学科专业设置调整优化"等不得慢不得"</h3>
+      <p class="summary">文章提出学科专业调整已不是"要不要调"而是"必须加快调、必须调到位"，主张以国家战略需求牵引布局、把需求研判做实、让预警结果与招生计划和资源配置刚性挂钩，并对基础学科实行稳定投入与长周期评价、对战略急需领域超常布局。</p>
+      <div class="chips"><span class="chip">🏛 <b>清华大学</b> 教育战略决策与国家规划研究中心</span><span class="chip">📰 <b>中国教育报 / 科学网</b></span><span class="chip">📅 2026-12-16</span></div>
+      <a class="item-link" href="http://news.sciencenet.cn/htmlnews/2026/12/576409.shtm" target="_blank" rel="noopener">原文链接 →</a>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>本期来源链接（Sources）</h2>
+    <p class="foot-sub">共 28 条可点击来源，按"国际学术期刊与机构"与"国内机构与媒体"分组列出。</p>
+    <div class="link-groups">
+      <div>
+        <h4>国际学术期刊与机构</h4>
+        <ul>
+          <li><a href="https://www.nature.com/articles/d41586-026-04156-y" target="_blank" rel="noopener"><span class="src">Nature ·</span> Anthropic 发布 AI 生物学猜想</a></li>
+          <li><a href="https://www.quantinuum.com/blog/three-new-studies-cap-a-breakthrough-year-for-quantinuum" target="_blank" rel="noopener"><span class="src">Quantinuum ·</span> 三维自旋冰中的磁单极子</a></li>
+          <li><a href="https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217" target="_blank" rel="noopener"><span class="src">MIT News ·</span> LARS 让小设备微调大模型</a></li>
+          <li><a href="https://www.nature.com/articles/d41586-026-03690-z" target="_blank" rel="noopener"><span class="src">Nature ·</span> 单神经元分辨率小鼠全脑图谱</a></li>
+          <li><a href="https://www.nature.com/articles/d41586-026-04087-z" target="_blank" rel="noopener"><span class="src">Nature ·</span> 天然肽让老年造血干细胞返老还童</a></li>
+          <li><a href="https://www.eurekalert.org/news-releases/1155718" target="_blank" rel="noopener"><span class="src">Science ·</span> 可吞咽"面条电池"</a></li>
+          <li><a href="https://www.eurekalert.org/news-releases/1155720" target="_blank" rel="noopener"><span class="src">Science ·</span> SLIM 发现月球地幔岩</a></li>
+          <li><a href="https://www.eurekalert.org/news-releases/1156551" target="_blank" rel="noopener"><span class="src">Nature Water ·</span> PFAS 彻底降解</a></li>
+          <li><a href="https://www.eurekalert.org/news-releases/1156562" target="_blank" rel="noopener"><span class="src">Nat. Commun. ·</span> 强飓风衰减更快、弱风暴滞留更久</a></li>
+          <li><a href="https://www.nature.com/articles/d41586-026-04035-6" target="_blank" rel="noopener"><span class="src">Nature ·</span> 联合国动荡如何损害科学</a></li>
+          <li><a href="https://www.propublica.org/article/climate-scientists-united-nations-fossil-fuels-carbon-capture" target="_blank" rel="noopener"><span class="src">ProPublica ·</span> 科学家致函 IPCC 化石燃料影响</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>国内机构与媒体</h4>
+        <ul>
+          <li><a href="https://news.sciencenet.cn/htmlnews/2026/12/576491.shtm" target="_blank" rel="noopener"><span class="src">Optica ·</span> 超导单光子探测 11.7 Gcps（上海微系统所）</a></li>
+          <li><a href="https://www.cnsa.gov.cn/n6758823/n6758838/c10827960/content.html" target="_blank" rel="noopener"><span class="src">国家航天局 ·</span> 太空领域"两个中心"挂牌</a></li>
+          <li><a href="http://english.cas.ac.cn/newsroom/research-news/202612/t20261211_1238610.shtml" target="_blank" rel="noopener"><span class="src">PRL ·</span> 同时 α-β 衰变新模式（近物所）</a></li>
+          <li><a href="https://www.cas.cn/syky/202612/t20261215_5126523.shtml" target="_blank" rel="noopener"><span class="src">AAAI 2027 ·</span> 并行 MIP 与 AutoLocalMIP（软件所）</a></li>
+          <li><a href="https://english.cas.cn/newsroom/research-news/202612/t20261216_1243768.shtml" target="_blank" rel="noopener"><span class="src">Plant Biotech. J. ·</span> 大豆蛋氨酸 SM1（华南植物园）</a></li>
+          <li><a href="http://news.sciencenet.cn/htmlnews/2026/12/576513.shtm" target="_blank" rel="noopener"><span class="src">PNAS ·</span> 植物病毒功能性 circRNA（华南农大）</a></li>
+          <li><a href="https://www.cas.cn/syky/202612/t20261210_5126081.shtml" target="_blank" rel="noopener"><span class="src">Plant Journal ·</span> 辣椒疫霉 WY/LWY 效应子（微生物所）</a></li>
+          <li><a href="http://news.sciencenet.cn/htmlnews/2026/12/576485.shtm" target="_blank" rel="noopener"><span class="src">Adv. Materials ·</span> 准单晶厚膜窄带成像（山大）</a></li>
+          <li><a href="https://www.cas.cn/syky/202612/t20261210_5126082.shtml" target="_blank" rel="noopener"><span class="src">Photoacoustics ·</span> QIRA-PAT 光声断层（苏州医工所）</a></li>
+          <li><a href="https://english.cas.cn/newsroom/research-news/202612/t20261217_1243903.shtml" target="_blank" rel="noopener"><span class="src">A&amp;A ·</span> AI 近地小行星定轨（上海天文台）</a></li>
+          <li><a href="https://www.cas.cn/syky/202612/t20261207_5125761.shtml" target="_blank" rel="noopener"><span class="src">PNAS ·</span> 增温驱动土壤碳组分重组（武汉植物园）</a></li>
+          <li><a href="https://cese.pku.edu.cn/kycg/b1a575db790e4eaf81f552f76b1ae481.htm" target="_blank" rel="noopener"><span class="src">ES&amp;T ·</span> •OH 氧化削弱内毒素毒性（北大）</a></li>
+          <li><a href="http://news.sciencenet.cn/htmlnews/2026/12/576506.shtm" target="_blank" rel="noopener"><span class="src">Cell ·</span> 紫杉醇从头合成（深圳基因组所）</a></li>
+          <li><a href="http://news.sciencenet.cn/htmlnews/2026/12/576502.shtm" target="_blank" rel="noopener"><span class="src">Nature ·</span> IDPFold2 蛋白质动态构象（上海交大）</a></li>
+          <li><a href="https://www.science.org/doi/10.1126/science.aec6639" target="_blank" rel="noopener"><span class="src">Science ·</span> 柔性分子筛气体吸附晶体学（大连化物所）</a></li>
+          <li><a href="https://service.most.gov.cn/kjjh_tztg_all/20261216/5969.html" target="_blank" rel="noopener"><span class="src">科技部平台 ·</span> 地球观测与导航专项指南</a></li>
+          <li><a href="http://news.sciencenet.cn/htmlnews/2026/12/576409.shtm" target="_blank" rel="noopener"><span class="src">中国教育报 ·</span> 社评：学科专业设置调整</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">
+      本报告由 <code>daily-stem-report</code> 技能自动编排生成，所有条目均经来源页抓取核验标题与发布日期，链接指向原始出处。
+      内容仅供科研信息参考，不构成任何投资或医疗建议。如发现链接失效或信息有误，欢迎反馈更正。
+      本期配色按"周几轮换"规则生成：周五 → 宇宙青（#0891b2 / #0e7490）。
+    </p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+  var btn=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>400){btn.classList.add('show')}else{btn.classList.remove('show')}
+  });
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body>
+</html>
